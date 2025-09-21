@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "My-App Input Schema",
+  "definitions": {
+    "transaction_record": {
+      "type": "object",
+      "properties": {
+        "transaction_id": {
+          "type": "number"
+        },
+        "input_number": {
+          "type": "integer"
+        }
+      },
+      "required": ["transaction_id", "input_number"]
+    }
+  },
+  "description": "A schema for defining input related properties and constrains for My-App.",
+  "type": "object",
+  "properties": {
+    "unique_tracking_id": {
+      "type": "string"
+    },
+    "batch_id": {
+      "type": "string"
+    },
+    "transaction_list": {
+      "description": "An array containing at least one transaction record.",
+      "type": "array",
+      "items": {
+        "allOf": [
+          {"$ref":  "#/definitions/transaction_record"}
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true
+    }
+  },
+  "required": ["batch_id", "transaction_list"],
+  "additionalProperties": false
+}
